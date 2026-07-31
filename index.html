@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hello Work - Job Search Portal</title>
+  <style>
+    /* CSS Styles */
+    :root {
+      --primary-color: #0056b3;
+      --secondary-color: #f8f9fa;
+      --accent-color: #28a745;
+      --text-color: #333;
+      --border-color: #e0e0e0;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      background-color: #f4f7f6;
+      color: var(--text-color);
+      line-height: 1.6;
+    }
+
+    /* Header */
+    header {
+      background-color: var(--primary-color);
+      color: white;
+      padding: 1rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    }
+
+    header h1 {
+      font-size: 1.5rem;
+    }
+
+    nav a {
+      color: white;
+      text-decoration: none;
+      margin-left: 1.5rem;
+      font-weight: 500;
+    }
+
+    /* Main Container */
+    .container {
+      max-width: 1100px;
+      margin: 2rem auto;
+      padding: 0 1rem;
+    }
+
+    /* Search Box Section */
+    .search-card {
+      background-color: white;
+      padding: 1.5rem;
+      border-radius: 8px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+      margin-bottom: 2rem;
+    }
+
+    .search-card h2 {
+      font-size: 1.2rem;
+      margin-bottom: 1rem;
+      color: var(--primary-color);
+    }
+
+    .search-form {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1rem;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.85rem;
+      margin-bottom: 0.3rem;
+      font-weight: bold;
+    }
+
+    .form-group input, 
+    .form-group select {
+      width: 100%;
+      padding: 0.6rem;
+      border: 1px solid var(--border-color);
+      border-radius: 4px;
+      font-size: 0.9rem;
+    }
+
+    .btn-search {
+      grid-column: 1 / -1;
+      background-color: var(--primary-color);
+      color: white;
+      border: none;
+      padding: 0.75rem;
+      border-radius: 4px;
+      font-size: 1rem;
+      font-weight: bold;
+      cursor: pointer;
+      transition: background-color 0.2s;
+    }
+
+    .btn-search:hover {
+      background-color: #004085;
+    }
+
+    /* Job Listings Section */
+    .job-list {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+
+    .job-card {
+      background-color: white;
+      border-radius: 8px;
+      padding: 1.5rem;
+      border-left: 5px solid var(--primary-color);
+      box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+    }
+
+    .job-title {
+      font-size: 1.25rem;
+      color: var(--primary-color);
+      margin-bottom: 0.5rem;
+    }
+
+    .company-name {
+      font-weight: bold;
+      color: #666;
+      margin-bottom: 1rem;
+    }
+
+    .job-details {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-bottom: 1rem;
+    }
+
+    .tag {
+      background-color: var(--secondary-color);
+      padding: 0.3rem 0.6rem;
+      border-radius: 4px;
+      font-size: 0.85rem;
+      border: 1px solid var(--border-color);
+    }
+
+    .tag-accent {
+      background-color: #e6f4ea;
+      color: var(--accent-color);
+      border-color: #b7e1cd;
+      font-weight: bold;
+    }
+
+    .btn-apply {
+      display: inline-block;
+      background-color: var(--accent-color);
+      color: white;
+      padding: 0.5rem 1.2rem;
+      text-decoration: none;
+      border-radius: 4px;
+      font-weight: bold;
+      font-size: 0.9rem;
+    }
+
+    .btn-apply:hover {
+      background-color: #218838;
+    }
+
+    /* Footer */
+    footer {
+      text-align: center;
+      padding: 1.5rem;
+      background-color: #333;
+      color: white;
+      margin-top: 3rem;
+      font-size: 0.85rem;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <h1>ハローワーク (Hello Work)</h1>
+    <nav>
+      <a href="#">ホーム (Home)</a>
+      <a href="#">求人検索 (Search)</a>
+      <a href="#">マイページ (My Page)</a>
+    </nav>
+  </header>
+
+  <div class="container">
+    
+    <!-- Search Box -->
+    <section class="search-card">
+      <h2>求人条件検索 (Job Search Criteria)</h2>
+      <form class="search-form" onsubmit="event.preventDefault();">
+        
+        <div class="form-group">
+          <label for="location">勤務地 (Location)</label>
+          <select id="location">
+            <option value="">すべての地域 (All)</option>
+            <option value="tokyo">Tokyo (東京都)</option>
+            <option value="osaka">Osaka (大阪府)</option>
+            <option value="aichi">Aichi (愛知県)</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="job-type">職種 (Job Category)</label>
+          <select id="job-type">
+            <option value="">すべての職種 (All)</option>
+            <option value="it">IT / Software</option>
+            <option value="office">General Office (事務)</option>
+            <option value="factory">Manufacturing (製造)</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="keyword">キーワード (Keyword)</label>
+          <input type="text" id="keyword" placeholder="e.g. Python, Java, English">
+        </div>
+
+        <button type="submit" class="btn-search">検索する (Search Jobs)</button>
+      </form>
+    </section>
+
+    <!-- Job Results -->
+    <section class="job-list">
+      
+      <!-- Card 1 -->
+      <article class="job-card">
+        <h3 class="job-title">Java / Python Systems Engineer</h3>
+        <p class="company-name">株式会社 テックソリューションズ (Tech Solutions Inc.)</p>
+        <div class="job-details">
+          <span class="tag">東京都 (Tokyo)</span>
+          <span class="tag tag-accent">正社員 (Full-Time)</span>
+          <span class="tag">月給 250,000円〜</span>
+          <span class="tag">日本語 N2 以上</span>
+        </div>
+        <a href="#" class="btn-apply">詳細を見る (View Details)</a>
+      </article>
+
+      <!-- Card 2 -->
+      <article class="job-card">
+        <h3 class="job-title">Web Application Developer</h3>
+        <p class="company-name">グローバル ソフトウェア 株式会社</p>
+        <div class="job-details">
+          <span class="tag">大阪府 (Osaka)</span>
+          <span class="tag tag-accent">正社員 (Full-Time)</span>
+          <span class="tag">月給 280,000円〜</span>
+          <span class="tag">リモート可 (Remote Available)</span>
+        </div>
+        <a href="#" class="btn-apply">詳細を見る (View Details)</a>
+      </article>
+
+    </section>
+
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    <p>&copy; Hello Work Internet Service Demo Page</p>
+  </footer>
+
+</body>
+</html>
