@@ -3,185 +3,393 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Hello Work - Job Search Portal</title>
+  <title>TabiOptima Japan | 滞在時間にあわせた歴史史跡＆王道グルメ最適ルートナビ</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
   <style>
-    /* CSS Styles */
     :root {
-      --primary-color: #0056b3;
-      --secondary-color: #f8f9fa;
-      --accent-color: #28a745;
-      --text-color: #333;
-      --border-color: #e0e0e0;
+      --primary: #c82829;
+      --primary-dark: #9e1c1d;
+      --secondary: #1a2a3a;
+      --accent: #e5a93c;
+      --bg-light: #f8f9fa;
+      --text-dark: #222222;
+      --text-muted: #666666;
+      --border-color: #e2e8f0;
+      --card-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+      --radius: 12px;
     }
 
     * {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
-      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      font-family: 'Noto Sans JP', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
     }
 
     body {
-      background-color: #f4f7f6;
-      color: var(--text-color);
+      color: var(--text-dark);
+      background-color: #ffffff;
       line-height: 1.6;
     }
 
     /* Header */
     header {
-      background-color: var(--primary-color);
-      color: white;
+      position: sticky;
+      top: 0;
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(10px);
+      z-index: 1000;
+      border-bottom: 1px solid var(--border-color);
       padding: 1rem 2rem;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
     }
 
-    header h1 {
-      font-size: 1.5rem;
+    .logo {
+      font-size: 1.4rem;
+      font-weight: 900;
+      color: var(--secondary);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      text-decoration: none;
+    }
+
+    .logo-badge {
+      background: var(--primary);
+      color: white;
+      padding: 2px 8px;
+      border-radius: 4px;
+      font-size: 0.8rem;
+    }
+
+    nav {
+      display: flex;
+      gap: 1.5rem;
+      align-items: center;
     }
 
     nav a {
-      color: white;
       text-decoration: none;
-      margin-left: 1.5rem;
+      color: var(--text-dark);
       font-weight: 500;
+      font-size: 0.95rem;
+      transition: color 0.2s;
     }
 
-    /* Main Container */
-    .container {
-      max-width: 1100px;
-      margin: 2rem auto;
-      padding: 0 1rem;
+    nav a:hover {
+      color: var(--primary);
     }
 
-    /* Search Box Section */
-    .search-card {
-      background-color: white;
+    .btn-cta-nav {
+      background: var(--primary);
+      color: white !important;
+      padding: 0.5rem 1.2rem;
+      border-radius: 30px;
+      font-weight: 700 !important;
+      transition: background 0.2s, transform 0.2s;
+    }
+
+    .btn-cta-nav:hover {
+      background: var(--primary-dark);
+      transform: translateY(-1px);
+    }
+
+    /* Hero Section */
+    .hero {
+      position: relative;
+      background: linear-gradient(135deg, rgba(26,42,58,0.92), rgba(158,28,29,0.85)), url('https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?auto=format&fit=crop&w=1600&q=80') center/cover no-repeat;
+      color: white;
+      padding: 5rem 2rem 6rem;
+      text-align: center;
+    }
+
+    .hero-content {
+      max-width: 850px;
+      margin: 0 auto;
+    }
+
+    .hero-tag {
+      display: inline-block;
+      background: rgba(229, 169, 60, 0.25);
+      border: 1px solid var(--accent);
+      color: var(--accent);
+      padding: 0.4rem 1.2rem;
+      border-radius: 50px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      margin-bottom: 1.5rem;
+      letter-spacing: 0.05em;
+    }
+
+    .hero h1 {
+      font-size: 2.8rem;
+      font-weight: 900;
+      line-height: 1.3;
+      margin-bottom: 1.2rem;
+    }
+
+    .hero p {
+      font-size: 1.15rem;
+      color: #e2e8f0;
+      margin-bottom: 2.5rem;
+    }
+
+    /* Hero Interactive Widget */
+    .hero-widget {
+      background: white;
+      color: var(--text-dark);
+      border-radius: var(--radius);
       padding: 1.5rem;
-      border-radius: 8px;
-      box-shadow: 0 2px 8px rgba(0,0,0,0.05);
-      margin-bottom: 2rem;
+      box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+      max-width: 700px;
+      margin: 0 auto;
+      text-align: left;
     }
 
-    .search-card h2 {
-      font-size: 1.2rem;
+    .widget-title {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--secondary);
       margin-bottom: 1rem;
-      color: var(--primary-color);
+      display: flex;
+      align-items: center;
+      gap: 6px;
     }
 
-    .search-form {
+    .widget-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
       gap: 1rem;
+      margin-bottom: 1rem;
     }
 
-    .form-group label {
+    .widget-group label {
       display: block;
-      font-size: 0.85rem;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--text-muted);
       margin-bottom: 0.3rem;
-      font-weight: bold;
     }
 
-    .form-group input, 
-    .form-group select {
+    .widget-group select {
       width: 100%;
       padding: 0.6rem;
       border: 1px solid var(--border-color);
-      border-radius: 4px;
+      border-radius: 6px;
       font-size: 0.9rem;
+      outline: none;
     }
 
-    .btn-search {
-      grid-column: 1 / -1;
-      background-color: var(--primary-color);
+    .btn-widget-generate {
+      width: 100%;
+      background: var(--primary);
       color: white;
       border: none;
-      padding: 0.75rem;
-      border-radius: 4px;
+      padding: 0.8rem;
+      border-radius: 6px;
+      font-weight: 700;
       font-size: 1rem;
-      font-weight: bold;
       cursor: pointer;
-      transition: background-color 0.2s;
+      transition: background 0.2s;
     }
 
-    .btn-search:hover {
-      background-color: #004085;
+    .btn-widget-generate:hover {
+      background: var(--primary-dark);
     }
 
-    /* Job Listings Section */
-    .job-list {
-      display: flex;
-      flex-direction: column;
-      gap: 1.5rem;
-    }
-
-    .job-card {
-      background-color: white;
+    .route-result {
+      display: none;
+      margin-top: 1.2rem;
+      padding: 1rem;
+      background: var(--bg-light);
       border-radius: 8px;
-      padding: 1.5rem;
-      border-left: 5px solid var(--primary-color);
-      box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+      border-left: 4px solid var(--accent);
     }
 
-    .job-title {
-      font-size: 1.25rem;
-      color: var(--primary-color);
+    .route-result.active {
+      display: block;
+      animation: fadeIn 0.4s ease;
+    }
+
+    /* Section Common */
+    section {
+      padding: 5rem 2rem;
+    }
+
+    .section-title {
+      text-align: center;
+      margin-bottom: 3rem;
+    }
+
+    .section-title h2 {
+      font-size: 2.2rem;
+      color: var(--secondary);
+      font-weight: 900;
       margin-bottom: 0.5rem;
     }
 
-    .company-name {
-      font-weight: bold;
-      color: #666;
+    .section-title p {
+      color: var(--text-muted);
+      font-size: 1rem;
+    }
+
+    /* Problems Section */
+    .problems-bg {
+      background-color: var(--bg-light);
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 2rem;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .problem-card {
+      background: white;
+      padding: 2rem;
+      border-radius: var(--radius);
+      box-shadow: var(--card-shadow);
+      border-top: 4px solid var(--primary);
+    }
+
+    .problem-card .icon {
+      font-size: 2rem;
       margin-bottom: 1rem;
     }
 
-    .job-details {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 1rem;
-      margin-bottom: 1rem;
+    .problem-card h3 {
+      font-size: 1.2rem;
+      color: var(--secondary);
+      margin-bottom: 0.8rem;
     }
 
-    .tag {
-      background-color: var(--secondary-color);
-      padding: 0.3rem 0.6rem;
-      border-radius: 4px;
-      font-size: 0.85rem;
-      border: 1px solid var(--border-color);
+    .problem-card p {
+      font-size: 0.95rem;
+      color: var(--text-muted);
     }
 
-    .tag-accent {
-      background-color: #e6f4ea;
-      color: var(--accent-color);
-      border-color: #b7e1cd;
-      font-weight: bold;
+    /* Features Section */
+    .feature-item {
+      max-width: 1100px;
+      margin: 0 auto 3rem;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3rem;
+      align-items: center;
     }
 
-    .btn-apply {
+    .feature-item:nth-child(even) {
+      direction: rtl;
+    }
+
+    .feature-item:nth-child(even) .feature-text {
+      direction: ltr;
+    }
+
+    .feature-text {
+      direction: ltr;
+    }
+
+    .feature-badge {
       display: inline-block;
-      background-color: var(--accent-color);
-      color: white;
-      padding: 0.5rem 1.2rem;
-      text-decoration: none;
+      background: #fee2e2;
+      color: var(--primary-dark);
+      padding: 0.2rem 0.8rem;
       border-radius: 4px;
-      font-weight: bold;
-      font-size: 0.9rem;
+      font-size: 0.8rem;
+      font-weight: 700;
+      margin-bottom: 0.8rem;
     }
 
-    .btn-apply:hover {
-      background-color: #218838;
+    .feature-text h3 {
+      font-size: 1.8rem;
+      color: var(--secondary);
+      margin-bottom: 1rem;
+      font-weight: 900;
+    }
+
+    .feature-text p {
+      color: var(--text-muted);
+      font-size: 1rem;
+      line-height: 1.7;
+    }
+
+    .feature-img {
+      background: #e2e8f0;
+      border-radius: var(--radius);
+      height: 280px;
+      box-shadow: var(--card-shadow);
+      background-size: cover;
+      background-position: center;
+    }
+
+    .mockup-1 { background-image: url('https://images.unsplash.com/photo-1503899036084-c55cdd92da26?auto=format&fit=crop&w=800&q=80'); }
+    .mockup-2 { background-image: url('https://images.unsplash.com/photo-1542051841857-5f90071e7989?auto=format&fit=crop&w=800&q=80'); }
+    .mockup-3 { background-image: url('https://images.unsplash.com/photo-1528164344705-47542687990d?auto=format&fit=crop&w=800&q=80'); }
+
+    /* CTA Section */
+    .cta-section {
+      background: linear-gradient(135deg, var(--secondary), #0d1622);
+      color: white;
+      text-align: center;
+      padding: 5rem 2rem;
+    }
+
+    .cta-section h2 {
+      font-size: 2.2rem;
+      font-weight: 900;
+      margin-bottom: 1rem;
+    }
+
+    .cta-section p {
+      color: #cbd5e1;
+      margin-bottom: 2rem;
+      font-size: 1.1rem;
+    }
+
+    .btn-cta-large {
+      display: inline-block;
+      background: var(--primary);
+      color: white;
+      padding: 1rem 2.5rem;
+      border-radius: 50px;
+      font-size: 1.2rem;
+      font-weight: 700;
+      text-decoration: none;
+      box-shadow: 0 10px 20px rgba(200, 40, 41, 0.4);
+      transition: transform 0.2s, background 0.2s;
+    }
+
+    .btn-cta-large:hover {
+      transform: translateY(-2px);
+      background: var(--primary-dark);
     }
 
     /* Footer */
     footer {
+      background: #111827;
+      color: #9ca3af;
       text-align: center;
-      padding: 1.5rem;
-      background-color: #333;
-      color: white;
-      margin-top: 3rem;
+      padding: 2rem;
       font-size: 0.85rem;
+      border-top: 1px solid #1f2937;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (max-width: 768px) {
+      .hero h1 { font-size: 2rem; }
+      .feature-item { grid-template-columns: 1fr; gap: 1.5rem; }
+      .feature-item:nth-child(even) { direction: ltr; }
     }
   </style>
 </head>
@@ -189,87 +397,189 @@
 
   <!-- Header -->
   <header>
-    <h1>ハローワーク (Hello Work)</h1>
+    <a href="#" class="logo">
+      <span>TabiOptima</span>
+      <span class="logo-badge">JAPAN</span>
+    </a>
     <nav>
-      <a href="#">ホーム (Home)</a>
-      <a href="#">求人検索 (Search)</a>
-      <a href="#">マイページ (My Page)</a>
+      <a href="#features">特徴</a>
+      <a href="#demo">ルート体験</a>
+      <a href="#app" class="btn-cta-nav">今すぐ無料で試す</a>
     </nav>
   </header>
 
-  <div class="container">
-    
-    <!-- Search Box -->
-    <section class="search-card">
-      <h2>求人条件検索 (Job Search Criteria)</h2>
-      <form class="search-form" onsubmit="event.preventDefault();">
-        
-        <div class="form-group">
-          <label for="location">勤務地 (Location)</label>
-          <select id="location">
-            <option value="">すべての地域 (All)</option>
-            <option value="tokyo">Tokyo (東京都)</option>
-            <option value="osaka">Osaka (大阪府)</option>
-            <option value="aichi">Aichi (愛知県)</option>
-          </select>
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="hero-content">
+      <span class="hero-tag">📍 訪日外国人＆個人旅行者向け AIルートナビ</span>
+      <h1>限られた時間で、<br>日本の歴史文化と王道グルメを完璧に満喫。</h1>
+      <p>混雑回避 × 移動時間の最小化。滞在時間に応じた最適な「史跡×グルメ」最短ルートを自動生成。</p>
+
+      <!-- Interactive Widget inside Hero -->
+      <div class="hero-widget" id="demo">
+        <div class="widget-title">
+          ⚡ 30秒で作成！おためしルート生成
         </div>
+        <form id="route-form" onsubmit="generateRoute(event)">
+          <div class="widget-grid">
+            <div class="widget-group">
+              <label for="area">目的エリア</label>
+              <select id="area">
+                <option value="kyoto">京都 (Kyoto)</option>
+                <option value="tokyo">東京・浅草 (Tokyo/Asakusa)</option>
+                <option value="nara">奈良 (Nara)</option>
+              </select>
+            </div>
+            <div class="widget-group">
+              <label for="time">滞在時間</label>
+              <select id="time">
+                <option value="3">3時間（サクッと攻略）</option>
+                <option value="5">半日（5時間コース）</option>
+                <option value="8">1日満喫（8時間コース）</option>
+              </select>
+            </div>
+            <div class="widget-group">
+              <label for="preference">重視したい体験</label>
+              <select id="preference">
+                <option value="history_gourmet">歴史史跡 ＋ 王道名物グルメ</option>
+                <option value="sweets">寺社仏閣 ＋ 伝統和菓子/抹茶</option>
+              </select>
+            </div>
+          </div>
+          <button type="submit" class="btn-widget-generate">最速ナビゲーションルートを作成する</button>
+        </form>
 
-        <div class="form-group">
-          <label for="job-type">職種 (Job Category)</label>
-          <select id="job-type">
-            <option value="">すべての職種 (All)</option>
-            <option value="it">IT / Software</option>
-            <option value="office">General Office (事務)</option>
-            <option value="factory">Manufacturing (製造)</option>
-          </select>
+        <!-- Generated Result -->
+        <div id="route-result" class="route-result">
+          <strong id="result-title" style="color: var(--primary); display:block; margin-bottom: 0.5rem;"></strong>
+          <div id="result-timeline" style="font-size: 0.88rem; color: var(--text-dark);"></div>
         </div>
+      </div>
 
-        <div class="form-group">
-          <label for="keyword">キーワード (Keyword)</label>
-          <input type="text" id="keyword" placeholder="e.g. Python, Java, English">
-        </div>
+    </div>
+  </section>
 
-        <button type="submit" class="btn-search">検索する (Search Jobs)</button>
-      </form>
-    </section>
+  <!-- Problems & Solution -->
+  <section class="problems-bg">
+    <div class="section-title">
+      <h2>こんな旅のストレス、抱えていませんか？</h2>
+      <p>限られた日本滞在の中で、効率よく最高の思い出を作りたいあなたへ</p>
+    </div>
+    <div class="grid-3">
+      <div class="problem-card">
+        <div class="icon">⌛</div>
+        <h3>移動の無駄と混雑の疲れ</h3>
+        <p>観光地や行列店での長時間の待ち時間により、予定していた他の名所を諦めなければならない。</p>
+      </div>
+      <div class="problem-card">
+        <div class="icon">🗺️</div>
+        <h3>複雑な交通と情報過多</h3>
+        <p>どの電車やバスを使えば最短で移動できるか分からず、乗り換えや迷子で時間を浪費してしまう。</p>
+      </div>
+      <div class="problem-card">
+        <div class="icon">🍜</div>
+        <h3>外せない王道グルメの選定</h3>
+        <p>「本当に食べるべき地元名物」と「今空いている名店」を同時に探すのが難しい。</p>
+      </div>
+    </div>
+  </section>
 
-    <!-- Job Results -->
-    <section class="job-list">
-      
-      <!-- Card 1 -->
-      <article class="job-card">
-        <h3 class="job-title">Java / Python Systems Engineer</h3>
-        <p class="company-name">株式会社 テックソリューションズ (Tech Solutions Inc.)</p>
-        <div class="job-details">
-          <span class="tag">東京都 (Tokyo)</span>
-          <span class="tag tag-accent">正社員 (Full-Time)</span>
-          <span class="tag">月給 250,000円〜</span>
-          <span class="tag">日本語 N2 以上</span>
-        </div>
-        <a href="#" class="btn-apply">詳細を見る (View Details)</a>
-      </article>
+  <!-- Key Features -->
+  <section id="features">
+    <div class="section-title">
+      <h2>TabiOptima が選ばれる 3つの理由</h2>
+      <p>リアルタイムデータ基盤と直感的なマップUIが、ストレスゼロの旅を実現</p>
+    </div>
 
-      <!-- Card 2 -->
-      <article class="job-card">
-        <h3 class="job-title">Web Application Developer</h3>
-        <p class="company-name">グローバル ソフトウェア 株式会社</p>
-        <div class="job-details">
-          <span class="tag">大阪府 (Osaka)</span>
-          <span class="tag tag-accent">正社員 (Full-Time)</span>
-          <span class="tag">月給 280,000円〜</span>
-          <span class="tag">リモート可 (Remote Available)</span>
-        </div>
-        <a href="#" class="btn-apply">詳細を見る (View Details)</a>
-      </article>
+    <!-- Feature 1 -->
+    <div class="feature-item">
+      <div class="feature-text">
+        <span class="feature-badge">FEATURE 01</span>
+        <h3>滞在時間に応じた「AI最短ルート」自動生成</h3>
+        <p>「3時間しかない」「名物うどんも歴史的寺院も両方行きたい」といった希望を入力するだけ。リアルタイムの交通データと移動コストを計算し、最も無駄のない巡回ルートを一瞬で提案します。</p>
+      </div>
+      <div class="feature-img mockup-1"></div>
+    </div>
 
-    </section>
+    <!-- Feature 2 -->
+    <div class="feature-item">
+      <div class="feature-text">
+        <span class="feature-badge">FEATURE 02</span>
+        <h3>混雑状況を踏まえたリアルタイム回避ナビ</h3>
+        <p>主要観光地や名物店のリアルタイム混雑データを取得。混雑のピーク時間を避けた順番への組み替えや、待ち時間の少ない王道穴場ルートをリアルタイムでナビゲートします。</p>
+      </div>
+      <div class="feature-img mockup-2"></div>
+    </div>
 
-  </div>
+    <!-- Feature 3 -->
+    <div class="feature-item">
+      <div class="feature-text">
+        <span class="feature-badge">FEATURE 03</span>
+        <h3>言語の壁を超えた「直感型ピクトマップUI」</h3>
+        <p>複雑な日本語の駅名やバス路線図も安心。多言語対応（英語・中国語・韓国語他）に加え、直感的なアイコンとARナビ機能で、迷うことなく目的地へスムーズに移動できます。</p>
+      </div>
+      <div class="feature-img mockup-3"></div>
+    </div>
+  </section>
+
+  <!-- CTA Section -->
+  <section class="cta-section" id="app">
+    <h2>日本の旅をもっとスマートに、もっと濃密に。</h2>
+    <p>今すぐ無料でルート作成をスタートして、無駄のない最高の思い出を作りましょう。</p>
+    <a href="#" class="btn-cta-large" onclick="alert('アプリダウンロード画面へ遷移します。'); return false;">無料アプリをダウンロード</a>
+  </section>
 
   <!-- Footer -->
   <footer>
-    <p>&copy; Hello Work Internet Service Demo Page</p>
+    <p>&copy; 2026 TabiOptima Japan - Smart Navigation for Historical & Culinary Heritage.</p>
   </footer>
 
+  <script>
+    function generateRoute(e) {
+      e.preventDefault();
+      const area = document.getElementById('area').value;
+      const time = document.getElementById('time').value;
+      const resultBox = document.getElementById('route-result');
+      const resultTitle = document.getElementById('result-title');
+      const resultTimeline = document.getElementById('result-timeline');
+
+      let title = '';
+      let timeline = '';
+
+      if(area === 'kyoto') {
+        title = `⛩️ 京都 【${time}時間最適ルート】 (混雑度：低ルート選定済)`;
+        timeline = `
+          📌 <b>10:00</b> 清水寺 (歴史遺産鑑賞) <br>
+          ↓ 🚶 徒歩12分 (混雑回避小道ナビ)<br>
+          📌 <b>11:15</b> 三年坂・二年坂で「湯豆腐＆和スイーツ」 <br>
+          ↓ 🚌 市バス/タクシー 15分<br>
+          📌 <b>12:30</b> 伏見稲荷大社 (千本鳥居ハイライト)
+        `;
+      } else if(area === 'tokyo') {
+        title = `🏯 東京・浅草 【${time}時間最適ルート】`;
+        timeline = `
+          📌 <b>10:00</b> 浅草寺・雷門 (伝統文化体験) <br>
+          ↓ 🚶 徒歩5分<br>
+          📌 <b>11:30</b> 創業100年の老舗にて「江戸前天丼・老舗うなぎ」 <br>
+          ↓ 🚆 メトロ 10分<br>
+          📌 <b>12:45</b> 皇居外苑＆江戸城跡散策
+        `;
+      } else {
+        title = `🦌 奈良 【${time}時間最適ルート】`;
+        timeline = `
+          📌 <b>10:00</b> 東大寺・大仏殿 <br>
+          ↓ 🚶 徒歩8分<br>
+          📌 <b>11:20</b> 奈良公園散策 ＆ 名物「柿の葉すし / 奈良漬」ランチ <br>
+          ↓ 🚶 徒歩10分<br>
+          📌 <b>12:40</b> 春日大社 参拝
+        `;
+      }
+
+      resultTitle.innerHTML = title;
+      resultTimeline.innerHTML = timeline;
+      resultBox.classList.add('active');
+      resultBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+  </script>
 </body>
 </html>
